@@ -26,6 +26,7 @@ const COLORS = {
   pink: "#ffb3d1",
   butter: "#ffe08a",
   sky: "#a8d4ff",
+  mint: "#8fe3c4",
   accent: "#6d5efc",
   island: "#d9f3e7",
   islandSide: "#bfe8d5",
