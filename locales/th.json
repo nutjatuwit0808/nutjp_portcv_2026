@@ -27,9 +27,9 @@
   },
   "about": {
     "title": "เกี่ยวกับผม",
-    "paragraph1": "ผมเป็น Senior Full Stack Developer ที่มีความเชี่ยวชาญในการสร้างระบบที่รองรับการขยายตัว (Scalable Systems) และ Geospatial Platforms มากว่า 7 ปี สิ่งที่ผมให้ความสำคัญที่สุดคือ 'ประสิทธิภาพ' โดยผมเคยมีประสบการณ์เพิ่มความเร็วให้กับ API ได้สูงถึง 85% เพื่อมอบประสบการณ์การใช้งานที่ลื่นไหลที่สุดให้กับผู้ใช้",
-    "paragraph2": "ผมมีประสบการณ์ด้าน Geospatial ด้วย Mapbox การจัดการ geospatial data ไปจนถึงการ optimize การโหลดแผนที่และ real-time fleet tracking",
-    "paragraph3": "ผมเคยมีส่วนร่วมในการพัฒนาแพลตฟอร์ม No-Code ชื่อ PromptX (AI-driven interface) และ Low-Code ชื่อ OneWeb",
+    "paragraph1": "ผมเป็น Senior Software Engineer ที่ทำงานมา 7 ปี ทั้งเว็บแพลตฟอร์ม ระบบ geospatial และช่วงหลังคือ AI tooling สิ่งที่ผมให้ความสำคัญที่สุดคือ performance เช่น ลดเวลา API ของแพลตฟอร์ม GIS แบบ no-code ลง 85% จาก 8,000 ms เหลือ 1,200 ms",
+    "paragraph2": "งานส่วนใหญ่ของผมเกี่ยวกับแผนที่ ทั้งหน้าจอบน Mapbox การประมวลผล GeoJSON การทำให้แผนที่โหลดเร็วขึ้น และการติดตามยานพาหนะแบบ real-time",
+    "paragraph3": "ผมยังเคยนำงาน frontend ของแพลตฟอร์มภายในสองตัว คือ PromptX ที่เปลี่ยนคำสั่งเป็นแอป และ Zero ซึ่งเป็น low-code builder บน OneWeb ที่มี layout engine และ UI kit ของตัวเอง",
     "paragraph4": "ตอนนี้ผมโฟกัสที่ AI tooling เช่น agent skills, MCP server และการวัดผล (evals) ที่ช่วยให้ทีมพัฒนาทำงานร่วมกับ AI ได้เร็วขึ้น ควบคู่กับการทดลอง RAG และ LLM fine-tuning ใน case study ของผม",
     "nowTitle": "ตอนนี้",
     "nowText": "Senior Software Engineer ที่ SkillLane ในทีม product ที่สร้าง infrastructure สำหรับ AI tooling",
@@ -79,8 +79,8 @@
     }
   },
   "projects": {
-    "title": "โปรเจกต์จากงานจริง",
-    "subtitle": "ประสบการณ์จากองค์กร (NDA — ไม่เปิดเผย source code)",
+    "title": "โปรเจกต์กับบริษัทและลูกค้า",
+    "subtitle": "งานที่ทำให้บริษัทและลูกค้า ซอร์สโค้ดเป็นความลับตาม NDA",
     "liveDemo": "Live Demo",
     "githubRepo": "GitHub Repo",
     "items": {

@@ -24,10 +24,32 @@ const plexThai = IBM_Plex_Sans_Thai_Looped({
   weight: ["400", "500", "600", "700"],
 });
 
+const SITE_URL = "https://nutjp-portcv-2026.vercel.app";
+const TITLE = "Jatuwit Pitukdansakul (Nut) | Senior Software Engineer";
+const DESCRIPTION =
+  "Senior Software Engineer building AI tooling, geospatial platforms and fast web products. Seven years of experience, based in Bangkok.";
+
 export const metadata: Metadata = {
-  title: "Jatuwit Pitukdansakul (Nut) | Full Stack & Agentic Platform Engineer",
-  description:
-    "7+ years building scalable platforms, geospatial systems and AI tooling. Portfolio of Jatuwit Pitukdansakul (Nut).",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Jatuwit Pitukdansakul",
+    title: TITLE,
+    description: DESCRIPTION,
+    locale: "en_US",
+    alternateLocale: ["th_TH"],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "A miniature city map with the title: full stack engineer building agentic platforms" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og.png"],
+  },
 };
 
 export default function RootLayout({

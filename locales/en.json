@@ -27,9 +27,9 @@
   },
   "about": {
     "title": "About Me",
-    "paragraph1": "I am a Senior Full Stack Developer with 7 years of experience in architecting scalable, high-performance systems and geospatial platforms. My core philosophy centers on performance optimization—notably evidenced by my track record of reducing API response times by 85% to ensure seamless user experiences.",
-    "paragraph2": "I have deep experience in geospatial technologies with Mapbox and managing geospatial data to optimizing map loading and real-time fleet tracking.",
-    "paragraph3": "I have contributed to developing the No-Code platform PromptX (AI-driven interface) and the Low-Code platform OneWeb",
+    "paragraph1": "I'm a Senior Software Engineer with seven years of building web platforms, geospatial systems and, more recently, AI tooling. I care most about performance: on a no-code GIS platform I cut API response time by 85%, from 8,000 ms to 1,200 ms.",
+    "paragraph2": "Much of my work has been with maps: Mapbox interfaces, GeoJSON processing, faster map loading and real-time fleet tracking.",
+    "paragraph3": "I also led frontend work on two in-house platforms: PromptX, which turns a written prompt into an app, and Zero, a low-code builder on OneWeb with its own layout engine and UI kit.",
     "paragraph4": "Today I focus on AI tooling: agent skills, MCP servers and evaluations that help engineering teams ship faster with AI, alongside RAG and LLM fine-tuning experiments in my case studies.",
     "nowTitle": "Right now",
     "nowText": "Senior Software Engineer at SkillLane, on a product team building AI tooling infrastructure",
@@ -79,8 +79,8 @@
     }
   },
   "projects": {
-    "title": "Work Experience Projects",
-    "subtitle": "Projects from organizations (NDA — source code not disclosed)",
+    "title": "Client & Employer Projects",
+    "subtitle": "Work built for companies and their clients. Source code stays private under NDA.",
     "liveDemo": "Live Demo",
     "githubRepo": "GitHub Repo",
     "items": {
