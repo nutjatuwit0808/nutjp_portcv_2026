@@ -32,7 +32,7 @@
     "paragraph3": "ผมเคยมีส่วนร่วมในการพัฒนาแพลตฟอร์ม No-Code ชื่อ PromptX (AI-driven interface) และ Low-Code ชื่อ OneWeb",
     "paragraph4": "ตอนนี้ผมโฟกัสที่ AI tooling เช่น agent skills, MCP server และการวัดผล (evals) ที่ช่วยให้ทีมพัฒนาทำงานร่วมกับ AI ได้เร็วขึ้น ควบคู่กับการทดลอง RAG และ LLM fine-tuning ใน case study ของผม",
     "nowTitle": "ตอนนี้",
-    "nowText": "Software Engineer ในทีม product ที่สร้าง infrastructure สำหรับ AI tooling",
+    "nowText": "Senior Software Engineer ที่ SkillLane ในทีม product ที่สร้าง infrastructure สำหรับ AI tooling",
     "facts": {
       "location": {
         "label": "อยู่ที่",
@@ -102,17 +102,16 @@
     "title": "ประสบการณ์การทำงาน",
     "items": {
       "skilllane": {
-        "role": "Software Engineer",
-        "period": "[เดือนปีที่เริ่ม] - Present",
+        "role": "Senior Software Engineer",
+        "period": "Apr 2026 - Present",
         "location": "Bangkok, Thailand",
         "highlights": [
-          "สร้าง infrastructure สำหรับ AI tooling ในทีม product: [สิ่งที่ทำ เช่น agent skills / MCP server]",
-          "[ผลลัพธ์ที่มีตัวเลข เช่น ลดงานแก้ซ้ำจาก QA ลง X%]"
+          "สร้าง infrastructure สำหรับ AI tooling ในทีม product รวมถึง agent skills และ MCP server ที่ช่วยงานพัฒนาซอฟต์แวร์ประจำวัน"
         ]
       },
       "bedrock": {
         "role": "Senior Full Stack Developer (Outsource)",
-        "period": "Dec 2024 - Present",
+        "period": "Dec 2024 - Mar 2026",
         "location": "Bangkok, Thailand",
         "highlights": [
           "ออกแบบ No-Code Map Platform: พัฒนา geospatial management interface ที่ยืดหยุ่นด้วย Mapbox Refactor core codebase ให้ผู้ใช้ปรับแต่ง interactive map widgets (เช่น filters, legends) ได้ผ่าน No-code architecture",

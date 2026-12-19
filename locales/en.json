@@ -32,7 +32,7 @@
     "paragraph3": "I have contributed to developing the No-Code platform PromptX (AI-driven interface) and the Low-Code platform OneWeb",
     "paragraph4": "Today I focus on AI tooling: agent skills, MCP servers and evaluations that help engineering teams ship faster with AI, alongside RAG and LLM fine-tuning experiments in my case studies.",
     "nowTitle": "Right now",
-    "nowText": "Software Engineer on a product team building AI tooling infrastructure",
+    "nowText": "Senior Software Engineer at SkillLane, on a product team building AI tooling infrastructure",
     "facts": {
       "location": {
         "label": "Based in",
@@ -102,17 +102,16 @@
     "title": "Professional Experience",
     "items": {
       "skilllane": {
-        "role": "Software Engineer",
-        "period": "[Start month year] - Present",
+        "role": "Senior Software Engineer",
+        "period": "Apr 2026 - Present",
         "location": "Bangkok, Thailand",
         "highlights": [
-          "Building AI tooling infrastructure on a product team: [what you built, e.g. agent skills / MCP servers].",
-          "[Result with a number, e.g. cut QA rework by X%]"
+          "Building AI tooling infrastructure on a product team, including agent skills and MCP servers that support day-to-day engineering work."
         ]
       },
       "bedrock": {
         "role": "Senior Full Stack Developer (Outsource)",
-        "period": "Dec 2024 - Present",
+        "period": "Dec 2024 - Mar 2026",
         "location": "Bangkok, Thailand",
         "highlights": [
           "Architected No-Code Map Platform: Developed a highly flexible geospatial management interface using Mapbox. Refactored the core codebase to allow users to seamlessly customize interactive map widgets (e.g., filters, legends) via a No-code architecture.",
