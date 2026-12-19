@@ -8,6 +8,8 @@
 | `components/` | UI components |
 | `components/ui/` | Reusable UI primitives (Section, Card, TechTag) |
 | `lib/` | Utilities, clients, motion config |
+| `components/fx/` | Interaction/motion helpers (ParallaxBackdrop, TiltCard, ScrollBuddy, BotFace, CountUp) |
+| `components/three/` | 3D scenes (HeroScene, react-three-fiber) โหลดด้วย next/dynamic ssr:false |
 | `hooks/` | Reusable logic (useExpandable, etc.) |
 | `context/` | React context (LocaleContext) |
 | `types/` | TypeScript interfaces |
@@ -25,5 +27,7 @@
 - `lib/i18n.ts` — locale types
 - `components/ui/Section.tsx` — section wrapper พร้อม fade-in
 - `components/ui/Card.tsx` — card wrapper พร้อม border/bg
-- `components/ui/TechTag.tsx` — tech/skill tag
+- `components/ui/TechTag.tsx` — tech/skill tag (variant pill = keycap)
+- `components/ui/SectionHeading.tsx` — หัวข้อ section พร้อมเลขลำดับและไอคอน clay
+- `app/globals.css` — theme pastel + class `.clay`, `.keycap`, `.paper-dots`
 - `hooks/useExpandable.ts` — expand/collapse logic

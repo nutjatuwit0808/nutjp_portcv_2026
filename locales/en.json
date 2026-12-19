@@ -12,11 +12,21 @@
   "hero": {
     "greeting": "Hi, I'm",
     "name": "Jatuwit Pitukdansakul (Nut)",
-    "tagline": "Senior Full Stack Developer",
-    "subtitle": "7 years of experience architecting robust platforms, geospatial systems, and AI solutions.",
+    "tagline": "Full Stack Engineer",
+    "subtitle": "7+ years shipping scalable platforms, geospatial systems and AI tooling. These days I build the infrastructure that lets AI agents do real software work.",
     "cta": {
       "viewProjects": "View Projects",
       "downloadResume": "Download Resume"
+    },
+    "badge": "Building AI tooling infrastructure",
+    "taglineAccent": "building agentic platforms",
+    "pokeHint": "Click the robot to say hi",
+    "scrollHint": "Scroll to explore",
+    "stats": {
+      "years": "years building software",
+      "faster": "faster API on a GIS platform",
+      "caseStudies": "open-source case studies",
+      "mentored": "developers mentored"
     }
   },
   "about": {
@@ -24,7 +34,28 @@
     "paragraph1": "I am a Senior Full Stack Developer with 7 years of experience in architecting scalable, high-performance systems and geospatial platforms. My core philosophy centers on performance optimization—notably evidenced by my track record of reducing API response times by 85% to ensure seamless user experiences.",
     "paragraph2": "I have deep experience in geospatial technologies with Mapbox and managing geospatial data to optimizing map loading and real-time fleet tracking.",
     "paragraph3": "I have contributed to developing the No-Code platform PromptX (AI-driven interface) and the Low-Code platform OneWeb",
-    "paragraph4": "Currently, I am diving deep into Generative AI and RAG (Retrieval-Augmented Generation) to build next-generation solutions that bridge the gap between complex data and intuitive user interfaces."
+    "paragraph4": "Today I focus on AI tooling: agent skills, MCP servers and evaluations that help engineering teams ship faster with AI, alongside RAG and LLM fine-tuning experiments in my case studies.",
+    "nowTitle": "Right now",
+    "nowText": "Software Engineer on a product team building AI tooling infrastructure",
+    "nowDetail": "Agent skills, MCP servers and eval pipelines for day-to-day engineering work.",
+    "facts": {
+      "location": {
+        "label": "Based in",
+        "value": "Bangkok, Thailand"
+      },
+      "languages": {
+        "label": "Languages",
+        "value": "Thai, English"
+      },
+      "focusAi": {
+        "label": "Focus",
+        "value": "AI tooling & agents"
+      },
+      "focusPerf": {
+        "label": "Known for",
+        "value": "Performance & geospatial"
+      }
+    }
   },
   "skills": {
     "title": "Technical Skills",
@@ -35,7 +66,9 @@
     "databases": "Databases & AI Data",
     "cloudDevOps": "DevOps & CI/CD",
     "integration": "Integration & Services",
-    "specialized": "Specialized Skills & Tools"
+    "specialized": "Specialized Skills & Tools",
+    "subtitle": "Hover a card to tilt it, press a key to feel the click.",
+    "agentic": "Agentic AI & LLM"
   },
   "caseStudies": {
     "title": "Case Studies",
@@ -43,7 +76,13 @@
     "viewOnGitHub": "View on GitHub",
     "featured": "Featured",
     "viewMoreTech": "View more tech",
-    "showLessTech": "Show less"
+    "showLessTech": "Show less",
+    "filterLabel": "Filter case studies",
+    "filters": {
+      "all": "All",
+      "ai": "AI",
+      "gis": "Geospatial"
+    }
   },
   "projects": {
     "title": "Work Experience Projects",
@@ -68,6 +107,15 @@
   "experience": {
     "title": "Professional Experience",
     "items": {
+      "skilllane": {
+        "role": "Software Engineer",
+        "period": "[Start month year] - Present",
+        "location": "Bangkok, Thailand",
+        "highlights": [
+          "Building AI tooling infrastructure on a product team: [what you built, e.g. agent skills / MCP servers].",
+          "[Result with a number, e.g. cut QA rework by X%]"
+        ]
+      },
       "bedrock": {
         "role": "Senior Full Stack Developer (Outsource)",
         "period": "Dec 2024 - Present",
@@ -102,7 +150,8 @@
           "Developed and maintained the backend infrastructure for the Godygo logistics app, building reliable APIs to power the Android mobile interface."
         ]
       }
-    }
+    },
+    "now": "Now"
   },
   "credentials": {
     "title": "Credentials",
@@ -135,6 +184,10 @@
     "emailPlaceholder": "your@email.com",
     "messagePlaceholder": "Your message...",
     "sendMessage": "Send Message",
-    "thankYou": "Thank you!"
+    "thankYou": "Thank you!",
+    "headline": "Let's build something together",
+    "subline": "Happy to chat about AI tooling, platform work or a role that fits.",
+    "copied": "Copied!",
+    "footer": "Built with Next.js, three.js and a lot of coffee"
   }
 }

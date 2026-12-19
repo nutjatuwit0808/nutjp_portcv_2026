@@ -1,19 +1,115 @@
 @import "tailwindcss";
 
+/*
+ * Theme: soft "clay" pastel. Light cream background, indigo ink for text,
+ * pastel accents for the cute 3D bits. Text colours stay high-contrast so
+ * the information reads clearly on top of the playful decoration.
+ */
 :root {
-  --background: #020617;
-  --foreground: #f8fafc;
-  --accent: #3b82f6;
+  --background: #fbf7f2;
+  --foreground: #1f1b3d;
+  --muted: #5d5a78;
+  --surface: #ffffff;
+  --line: #e9e3f3;
+  --accent: #6d5efc;
+  --accent-soft: #ece9ff;
+  --peach: #ffb995;
+  --mint: #8fe3c4;
+  --pink: #ffb3d1;
+  --butter: #ffe08a;
+  --sky: #a8d4ff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--foreground);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-peach: var(--peach);
+  --color-mint: var(--mint);
+  --color-pink: var(--pink);
+  --color-butter: var(--butter);
+  --color-sky: var(--sky);
+  --font-sans: var(--font-geist-sans), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-latin), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--foreground);
+}
+
+/* Soft clay card: white surface, hairline border, layered pastel shadow. */
+.clay {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 10px 30px -12px rgba(76, 62, 160, 0.18),
+    0 4px 10px -6px rgba(76, 62, 160, 0.12);
+}
+
+/* Keycap pill used for skills: presses down on hover/tap. */
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, #ffffff 0%, #f6f3fd 100%);
+  box-shadow: 0 3px 0 0 #dcd5f0, 0 6px 12px -8px rgba(76, 62, 160, 0.35);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.25rem;
+  color: var(--foreground);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+  user-select: none;
+}
+.keycap:hover,
+.keycap:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #dcd5f0, 0 3px 8px -6px rgba(76, 62, 160, 0.35);
+}
+
+/* Dotted paper texture behind everything. */
+.paper-dots {
+  background-image: radial-gradient(rgba(109, 94, 252, 0.1) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+.hover-wiggle:hover .wiggle-target {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

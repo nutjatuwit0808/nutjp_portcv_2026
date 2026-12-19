@@ -4,8 +4,7 @@ import { motion } from "framer-motion";
 import { fadeInUpSmall, withStaggerDelay } from "@/lib/motion";
 
 /** class หลักของ card ใช้ร่วมกับ Card และ CardStatic */
-export const CARD_BASE =
-  "rounded-lg border border-slate-700/50 bg-slate-800/50 p-6";
+export const CARD_BASE = "clay p-6";
 
 interface CardProps {
   children: React.ReactNode;
@@ -15,14 +14,14 @@ interface CardProps {
   staggerIndex?: number;
   /** class เพิ่มเติม */
   className?: string;
-  /** hover effect (border-slate-600) */
+  /** hover effect: ยกตัวขึ้นเล็กน้อย */
   hover?: boolean;
   /** min-height เช่น min-h-[220px] */
   minHeight?: string;
 }
 
 /**
- * Card wrapper ที่ใช้ซ้ำ - มี border, bg, rounded และ fade-in animation
+ * Card wrapper ที่ใช้ซ้ำ - clay surface และ fade-in animation
  */
 export function Card({
   children,
@@ -34,9 +33,7 @@ export function Card({
 }: CardProps) {
   const MotionComponent = motion[Component] as typeof motion.div;
   const transition =
-    staggerIndex !== undefined
-      ? withStaggerDelay(staggerIndex)
-      : fadeInUpSmall.transition;
+    staggerIndex !== undefined ? withStaggerDelay(staggerIndex) : fadeInUpSmall.transition;
 
   return (
     <MotionComponent
@@ -44,7 +41,7 @@ export function Card({
       whileInView={fadeInUpSmall.whileInView}
       viewport={fadeInUpSmall.viewport}
       transition={transition}
-      className={`flex flex-col ${CARD_BASE} ${hover ? "transition-colors hover:border-slate-600" : ""} ${minHeight ?? ""} ${className}`}
+      className={`flex flex-col ${CARD_BASE} ${hover ? "transition-transform duration-200 hover:-translate-y-1" : ""} ${minHeight ?? ""} ${className}`}
     >
       {children}
     </MotionComponent>
@@ -60,7 +57,5 @@ export function CardStatic({
   as?: "article" | "div" | "section";
 }) {
   const Tag = Component;
-  return (
-    <Tag className={`flex flex-col ${CARD_BASE} ${className}`}>{children}</Tag>
-  );
+  return <Tag className={`flex flex-col ${CARD_BASE} ${className}`}>{children}</Tag>;
 }

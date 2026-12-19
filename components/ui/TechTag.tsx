@@ -7,9 +7,9 @@ interface TechTagProps {
 }
 
 const VARIANT_CLASS: Record<TechTagVariant, string> = {
-  default: "rounded bg-slate-700/80 px-2 py-0.5 text-xs text-slate-300",
-  domain: "rounded bg-blue-500/20 px-2 py-0.5 text-xs text-blue-300",
-  pill: "rounded-full bg-slate-700/80 px-3 py-1 text-sm text-slate-200",
+  default: "rounded-lg bg-[#f3f0fb] px-2 py-0.5 text-xs text-[#4a4668]",
+  domain: "rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent",
+  pill: "keycap",
 };
 
 /**

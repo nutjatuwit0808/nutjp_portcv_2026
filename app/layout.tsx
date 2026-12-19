@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fredoka, Geist, Geist_Mono, Noto_Sans_Thai } from "next/font/google";
 import { LocaleProvider } from "@/context/LocaleContext";
 import "./globals.css";
 
@@ -13,10 +13,24 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+/** Rounded display font for headings: friendly but still clean. */
+const fredoka = Fredoka({
+  variable: "--font-display-latin",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+});
+
+/** Thai fallback so Thai text keeps a consistent look. */
+const notoThai = Noto_Sans_Thai({
+  variable: "--font-thai",
+  subsets: ["thai"],
+  weight: ["400", "500", "600", "700"],
+});
+
 export const metadata: Metadata = {
-  title: "Jatuwit Pitukdansakul | Full Stack Developer & AI Enthusiast",
+  title: "Jatuwit Pitukdansakul (Nut) | Full Stack & Agentic Platform Engineer",
   description:
-    "7 years of experience architecting scalable systems, optimizing performance, and integrating AI solutions.",
+    "7+ years building scalable platforms, geospatial systems and AI tooling. Portfolio of Jatuwit Pitukdansakul (Nut).",
 };
 
 export default function RootLayout({
@@ -25,9 +39,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${fredoka.variable} ${notoThai.variable} font-sans antialiased`}
       >
         <LocaleProvider>{children}</LocaleProvider>
       </body>

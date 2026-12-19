@@ -12,11 +12,21 @@
   "hero": {
     "greeting": "สวัสดีครับ ผม",
     "name": "จตุวิทย์ พิทักษ์ด่านสกุล (นัท)",
-    "tagline": "Senior Full Stack Developer",
-    "subtitle": "ประสบการณ์ 7 ปี ในการออกแบบแพลตฟอร์มที่แข็งแกร่ง Geospatial Systems และบูรณาการโซลูชัน AI",
+    "tagline": "Full Stack Engineer",
+    "subtitle": "ประสบการณ์กว่า 7 ปีกับแพลตฟอร์มที่ scale ได้ ระบบ geospatial และ AI tooling ตอนนี้กำลังสร้าง infrastructure ที่ให้ AI agent ช่วยทำงานพัฒนาซอฟต์แวร์ได้จริง",
     "cta": {
       "viewProjects": "ดูผลงาน",
       "downloadResume": "ดาวน์โหลด Resume"
+    },
+    "badge": "กำลังสร้าง infrastructure สำหรับ AI tooling",
+    "taglineAccent": "ที่สร้าง agentic platform",
+    "pokeHint": "ลองคลิกที่หุ่นยนต์ดูสิ",
+    "scrollHint": "เลื่อนลงเพื่อดูต่อ",
+    "stats": {
+      "years": "ปีในการพัฒนาซอฟต์แวร์",
+      "faster": "API เร็วขึ้นบนแพลตฟอร์ม GIS",
+      "caseStudies": "case study แบบ open source",
+      "mentored": "developer ที่เคยดูแลและสอนงาน"
     }
   },
   "about": {
@@ -24,7 +34,28 @@
     "paragraph1": "ผมเป็น Senior Full Stack Developer ที่มีความเชี่ยวชาญในการสร้างระบบที่รองรับการขยายตัว (Scalable Systems) และ Geospatial Platforms มากว่า 7 ปี สิ่งที่ผมให้ความสำคัญที่สุดคือ 'ประสิทธิภาพ' โดยผมเคยมีประสบการณ์เพิ่มความเร็วให้กับ API ได้สูงถึง 85% เพื่อมอบประสบการณ์การใช้งานที่ลื่นไหลที่สุดให้กับผู้ใช้",
     "paragraph2": "ผมมีประสบการณ์ด้าน Geospatial ด้วย Mapbox การจัดการ geospatial data ไปจนถึงการ optimize การโหลดแผนที่และ real-time fleet tracking",
     "paragraph3": "ผมเคยมีส่วนร่วมในการพัฒนาแพลตฟอร์ม No-Code ชื่อ PromptX (AI-driven interface) และ Low-Code ชื่อ OneWeb",
-    "paragraph4": "ปัจจุบันผมกำลังมุ่งเน้นการนำเทคโนโลยี Generative AI และ RAG (Retrieval-Augmented Generation) มาผสานเข้ากับ Software Development เพื่อสร้างนวัตกรรมที่ช่วยยกระดับการทำงานให้ก้าวไปอีกขั้น"
+    "paragraph4": "ตอนนี้ผมโฟกัสที่ AI tooling เช่น agent skills, MCP server และการวัดผล (evals) ที่ช่วยให้ทีมพัฒนาทำงานร่วมกับ AI ได้เร็วขึ้น ควบคู่กับการทดลอง RAG และ LLM fine-tuning ใน case study ของผม",
+    "nowTitle": "ตอนนี้",
+    "nowText": "Software Engineer ในทีม product ที่สร้าง infrastructure สำหรับ AI tooling",
+    "nowDetail": "ทำ agent skills, MCP server และ eval pipeline สำหรับงานพัฒนาซอฟต์แวร์ประจำวัน",
+    "facts": {
+      "location": {
+        "label": "อยู่ที่",
+        "value": "กรุงเทพฯ"
+      },
+      "languages": {
+        "label": "ภาษา",
+        "value": "ไทย, อังกฤษ"
+      },
+      "focusAi": {
+        "label": "โฟกัส",
+        "value": "AI tooling และ agent"
+      },
+      "focusPerf": {
+        "label": "ถนัด",
+        "value": "Performance และ geospatial"
+      }
+    }
   },
   "skills": {
     "title": "ทักษะเทคนิค",
@@ -35,7 +66,9 @@
     "databases": "Databases & AI Data",
     "cloudDevOps": "DevOps & CI/CD",
     "integration": "Integration & Services",
-    "specialized": "ทักษะเฉพาะทางและเครื่องมือ"
+    "specialized": "ทักษะเฉพาะทางและเครื่องมือ",
+    "subtitle": "ชี้การ์ดเพื่อเอียงดู กดปุ่มทักษะเพื่อลองกดแป้นพิมพ์",
+    "agentic": "Agentic AI และ LLM"
   },
   "caseStudies": {
     "title": "ตัวอย่างงาน",
@@ -43,7 +76,13 @@
     "viewOnGitHub": "ดูบน GitHub",
     "featured": "Featured",
     "viewMoreTech": "ดู tech stack เพิ่ม",
-    "showLessTech": "ย่อ"
+    "showLessTech": "ย่อ",
+    "filterLabel": "กรองตัวอย่างงาน",
+    "filters": {
+      "all": "ทั้งหมด",
+      "ai": "AI",
+      "gis": "Geospatial"
+    }
   },
   "projects": {
     "title": "โปรเจกต์จากงานจริง",
@@ -68,6 +107,15 @@
   "experience": {
     "title": "ประสบการณ์การทำงาน",
     "items": {
+      "skilllane": {
+        "role": "Software Engineer",
+        "period": "[เดือนปีที่เริ่ม] - Present",
+        "location": "Bangkok, Thailand",
+        "highlights": [
+          "สร้าง infrastructure สำหรับ AI tooling ในทีม product: [สิ่งที่ทำ เช่น agent skills / MCP server]",
+          "[ผลลัพธ์ที่มีตัวเลข เช่น ลดงานแก้ซ้ำจาก QA ลง X%]"
+        ]
+      },
       "bedrock": {
         "role": "Senior Full Stack Developer (Outsource)",
         "period": "Dec 2024 - Present",
@@ -102,7 +150,8 @@
           "พัฒนาและดูแล backend infrastructure สำหรับแอปโลจิสติกส์ Godygo สร้าง APIs ที่เชื่อถือได้สำหรับ Android mobile interface"
         ]
       }
-    }
+    },
+    "now": "ปัจจุบัน"
   },
   "credentials": {
     "title": "ใบรับรอง",
@@ -135,6 +184,10 @@
     "emailPlaceholder": "your@email.com",
     "messagePlaceholder": "ข้อความของคุณ...",
     "sendMessage": "ส่งข้อความ",
-    "thankYou": "ขอบคุณครับ!"
+    "thankYou": "ขอบคุณครับ!",
+    "headline": "มาคุยกันได้เลยครับ",
+    "subline": "ยินดีคุยเรื่อง AI tooling งาน platform หรือตำแหน่งงานที่เหมาะกัน",
+    "copied": "คัดลอกแล้ว!",
+    "footer": "สร้างด้วย Next.js, three.js และกาแฟอีกหลายแก้ว"
   }
 }
