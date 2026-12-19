@@ -45,7 +45,7 @@ export function Contact() {
           </div>
         </div>
 
-        <div className="relative mt-8 grid gap-3 sm:grid-cols-3">
+        <div className="relative mt-8 grid gap-3 lg:grid-cols-[1.5fr_1fr_1fr]">
           <button
             type="button"
             onClick={copyEmail}

@@ -29,14 +29,14 @@ export function ParallaxBackdrop() {
       </motion.div>
 
       {/* Little floating shapes */}
-      <motion.div style={{ y: mid }} className="absolute inset-0">
+      <motion.div style={{ y: mid }} className="absolute inset-0 opacity-40 sm:opacity-100">
         <motion.div style={{ rotate: spin }} className="absolute left-[8%] top-[70%] h-10 w-10 rounded-xl bg-butter/70" />
         <motion.div style={{ rotate: spinBack }} className="absolute right-[10%] top-[110%] h-0 w-0 border-x-[18px] border-b-[30px] border-x-transparent border-b-sky/80" />
         <div className="absolute right-[6%] top-[20%] h-6 w-6 rounded-full bg-pink/80" />
         <div className="absolute left-[5%] top-[140%] h-8 w-8 rounded-full border-4 border-mint" />
       </motion.div>
 
-      <motion.div style={{ y: fast }} className="absolute inset-0">
+      <motion.div style={{ y: fast }} className="absolute inset-0 opacity-40 sm:opacity-100">
         <div className="absolute left-[14%] top-[45%] h-3 w-3 rounded-full bg-accent/40" />
         <motion.div style={{ rotate: spin }} className="absolute right-[18%] top-[85%] h-5 w-5 rounded-md bg-peach/80" />
         <div className="absolute left-[85%] top-[160%] h-4 w-4 rounded-full bg-accent/30" />

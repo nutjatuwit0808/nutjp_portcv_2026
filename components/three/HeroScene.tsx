@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
+import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { ContactShadows, Float, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 
@@ -347,26 +347,29 @@ function Island() {
 
 function FloatingShapes({ calm }: { calm: boolean }) {
   const speed = calm ? 0 : 1.4;
+  // Pull the shapes inward on narrow canvases so none is cut off at the edge.
+  const viewportWidth = useThree((s) => s.viewport.width);
+  const k = Math.min(1, Math.max(0.55, (viewportWidth / 2 - 0.55) / 2.7));
   return (
     <>
-      <Float speed={speed} rotationIntensity={1.2} floatIntensity={1.4} position={[-2.6, 1.3, -0.8]}>
+      <Float speed={speed} rotationIntensity={1.2} floatIntensity={1.4} position={[-2.6 * k, 1.3, -0.8]}>
         <mesh>
           <torusGeometry args={[0.32, 0.13, 16, 40]} />
           <meshStandardMaterial color={COLORS.peach} roughness={0.4} />
         </mesh>
       </Float>
-      <Float speed={speed} rotationIntensity={1.5} floatIntensity={1.2} position={[2.7, 1.5, -1]}>
+      <Float speed={speed} rotationIntensity={1.5} floatIntensity={1.2} position={[2.7 * k, 1.5, -1]}>
         <mesh>
           <icosahedronGeometry args={[0.34, 0]} />
           <meshStandardMaterial color={COLORS.sky} roughness={0.35} flatShading />
         </mesh>
       </Float>
-      <Float speed={speed} rotationIntensity={0.8} floatIntensity={1.6} position={[2.3, -0.6, 0.4]}>
+      <Float speed={speed} rotationIntensity={0.8} floatIntensity={1.6} position={[2.3 * k, -0.6, 0.4]}>
         <RoundedBox args={[0.42, 0.42, 0.42]} radius={0.1}>
           <meshStandardMaterial color={COLORS.mint} roughness={0.45} />
         </RoundedBox>
       </Float>
-      <Float speed={speed} rotationIntensity={0.6} floatIntensity={1.8} position={[-2.3, -0.4, 0.3]}>
+      <Float speed={speed} rotationIntensity={0.6} floatIntensity={1.8} position={[-2.3 * k, -0.4, 0.3]}>
         <mesh>
           <sphereGeometry args={[0.24, 32, 32]} />
           <meshStandardMaterial color={COLORS.pink} roughness={0.35} />
@@ -429,7 +432,7 @@ export default function HeroScene() {
           <Island />
           <FloatingShapes calm={calm} />
         </group>
-        <ContactShadows position={[0, -1.62, 0]} opacity={0.25} scale={7} blur={2.4} far={2} />
+        <ContactShadows position={[0, -1.62, 0]} opacity={0.25} scale={5} blur={2.4} far={2} />
       </Canvas>
     </div>
   );
