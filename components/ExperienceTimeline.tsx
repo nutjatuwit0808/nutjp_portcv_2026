@@ -2,88 +2,55 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { MapPin, Route } from "lucide-react";
 import { useLocale } from "@/context/LocaleContext";
 import { Section } from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 
-const EXPERIENCE_KEYS = [
-  { company: "SkillLane", key: "skilllane", current: true, dot: "bg-accent" },
-  { company: "Bedrock Analytics Co., Ltd.", key: "bedrock", current: false, dot: "bg-[#2fb886]" },
-  { company: "Avalant Co., Ltd.", key: "avalant_senior", current: false, dot: "bg-[#ff8a5c]" },
-  { company: "Avalant Co., Ltd.", key: "avalant_full", current: false, dot: "bg-[#e05a9b]" },
-  { company: "Godygo Co., Ltd.", key: "godygo", current: false, dot: "bg-[#3f8fe0]" },
+const STOPS = [
+  { company: "SkillLane", key: "skilllane", current: true },
+  { company: "Bedrock Analytics Co., Ltd.", key: "bedrock", current: false },
+  { company: "Avalant Co., Ltd.", key: "avalant_senior", current: false },
+  { company: "Avalant Co., Ltd.", key: "avalant_full", current: false },
+  { company: "Godygo Co., Ltd.", key: "godygo", current: false },
 ] as const;
 
+/** Career drawn as a transit line: each job is a station, the line fills as you scroll. */
 export function ExperienceTimeline() {
   const { t, tArray } = useLocale();
-  const listRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 75%", "end 60%"] });
-  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 55%"] });
+  const fill = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
 
   return (
-    <Section id="experience" maxWidth="4xl">
-      <SectionHeading index="05" title={t("experience.title")} icon={Route} tint="pink" />
-      <div ref={listRef} className="relative">
-        {/* Rail + scroll-driven fill */}
-        <div className="absolute bottom-2 left-[15px] top-2 w-1 rounded-full bg-line" />
-        <motion.div
-          style={{ scaleY: fill }}
-          className="absolute bottom-2 left-[15px] top-2 w-1 origin-top rounded-full bg-gradient-to-b from-accent via-pink to-peach"
-        />
-
-        {EXPERIENCE_KEYS.map((exp, i) => {
-          const highlights = tArray(`experience.items.${exp.key}.highlights`);
+    <Section id="experience" index={5} district={t("map.station")} title={t("experience.title")} wide>
+      <ol ref={ref} className="relative">
+        <span aria-hidden className="absolute bottom-3 left-[9px] top-3 w-[5px] bg-rule" />
+        <motion.span aria-hidden style={{ scaleY: fill }} className="absolute bottom-3 left-[9px] top-3 w-[5px] origin-top bg-accent" />
+        {STOPS.map((s) => {
+          const highlights = tArray(`experience.items.${s.key}.highlights`);
           return (
-            <div key={`${exp.company}-${exp.key}`} className="relative pb-10 pl-12 last:pb-0">
-              <motion.span
-                initial={{ scale: 0 }}
-                whileInView={{ scale: 1 }}
-                viewport={{ once: true, margin: "-35% 0px -35% 0px" }}
-                transition={{ type: "spring", stiffness: 400, damping: 12 }}
-                className={`absolute left-[5px] top-5 flex h-6 w-6 items-center justify-center rounded-full border-4 border-surface ${exp.dot} shadow-md`}
-              >
-                {exp.current && <span className="absolute h-full w-full animate-ping rounded-full bg-accent/40" />}
-              </motion.span>
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ delay: 0.05 * i, type: "spring", stiffness: 160, damping: 20 }}
-                whileHover={{ x: 4 }}
-                className={`clay p-5 sm:p-6 ${exp.current ? "ring-2 ring-accent/30" : ""}`}
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  <p className="font-mono text-xs font-medium text-accent">
-                    {t(`experience.items.${exp.key}.period`)}
-                  </p>
-                  {exp.current && (
-                    <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-                      {t("experience.now")}
-                    </span>
-                  )}
-                </div>
-                <h3 className="mt-1 font-display text-xl font-semibold text-ink">
-                  {t(`experience.items.${exp.key}.role`)}
-                </h3>
-                <p className="mt-0.5 font-medium text-[#3b3758]">{exp.company}</p>
-                <p className="mt-1 flex items-center gap-1 text-xs text-muted">
-                  <MapPin size={12} />
-                  {t(`experience.items.${exp.key}.location`)}
-                </p>
-                <ul className="mt-4 space-y-2.5 text-sm text-[#3b3758]">
-                  {highlights.map((h) => (
-                    <li key={h} className="flex gap-2.5 leading-relaxed">
-                      <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${exp.dot}`} />
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            </div>
+            <li key={s.key} className="relative pb-7 pl-10 last:pb-0">
+              <span
+                aria-hidden
+                className={`absolute left-0 top-1 h-[23px] w-[23px] rounded-full border-[3px] border-ink ${s.current ? "bg-accent" : "bg-paper-2"}`}
+              />
+              <p className="tnum text-sm text-ink-2">
+                {t(`experience.items.${s.key}.period`)}
+                {s.current && <span className="ml-2 font-semibold text-accent">{t("experience.now")}</span>}
+              </p>
+              <h3 className="font-display text-xl font-bold leading-snug">{s.company}</h3>
+              <p className="font-medium">
+                {t(`experience.items.${s.key}.role`)}
+                <span className="text-ink-2"> · {t(`experience.items.${s.key}.location`)}</span>
+              </p>
+              <ul className="mt-2 space-y-1.5 text-[0.95rem] leading-relaxed text-ink-2">
+                {highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            </li>
           );
         })}
-      </div>
+      </ol>
     </Section>
   );
 }

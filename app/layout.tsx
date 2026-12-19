@@ -1,27 +1,24 @@
 import type { Metadata } from "next";
-import { Fredoka, Geist, Geist_Mono, Noto_Sans_Thai } from "next/font/google";
+import { Chivo, IBM_Plex_Sans_Thai_Looped, Instrument_Sans } from "next/font/google";
 import { LocaleProvider } from "@/context/LocaleContext";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-/** Rounded display font for headings: friendly but still clean. */
-const fredoka = Fredoka({
+/** Headings: Chivo has the sturdy, sign-painted feel of map lettering. */
+const chivo = Chivo({
   variable: "--font-display-latin",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "700", "800"],
 });
 
-/** Thai fallback so Thai text keeps a consistent look. */
-const notoThai = Noto_Sans_Thai({
+/** Body copy. */
+const instrument = Instrument_Sans({
+  variable: "--font-body",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+/** Thai: a looped face that sits well next to Chivo and Instrument Sans. */
+const plexThai = IBM_Plex_Sans_Thai_Looped({
   variable: "--font-thai",
   subsets: ["thai"],
   weight: ["400", "500", "600", "700"],
@@ -40,9 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${fredoka.variable} ${notoThai.variable} font-sans antialiased`}
-      >
+      <body className={`${chivo.variable} ${instrument.variable} ${plexThai.variable} font-sans antialiased`}>
         <LocaleProvider>{children}</LocaleProvider>
       </body>
     </html>

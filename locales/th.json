@@ -10,23 +10,19 @@
     "contact": "ติดต่อ"
   },
   "hero": {
-    "greeting": "สวัสดีครับ ผม",
     "name": "จตุวิทย์ พิทักษ์ด่านสกุล (นัท)",
-    "tagline": "Full Stack Engineer",
-    "subtitle": "ประสบการณ์กว่า 7 ปีกับแพลตฟอร์มที่ scale ได้ ระบบ geospatial และ AI tooling ตอนนี้กำลังสร้าง infrastructure ที่ให้ AI agent ช่วยทำงานพัฒนาซอฟต์แวร์ได้จริง",
+    "tagline": "Full stack engineer ที่สร้าง agentic platform",
+    "subtitle": "7 ปีกับการสร้างเว็บแพลตฟอร์ม แผนที่ และระบบที่ข้อมูลเยอะ ตอนนี้ผมสร้างเครื่องมือที่ให้ AI agent ทำงานวิศวกรรมได้จริง",
     "cta": {
       "viewProjects": "ดูผลงาน",
       "downloadResume": "ดาวน์โหลด Resume"
     },
-    "badge": "กำลังสร้าง infrastructure สำหรับ AI tooling",
-    "taglineAccent": "ที่สร้าง agentic platform",
-    "pokeHint": "ลองคลิกที่หุ่นยนต์ดูสิ",
-    "scrollHint": "เลื่อนลงเพื่อดูต่อ",
-    "stats": {
-      "years": "ปีในการพัฒนาซอฟต์แวร์",
-      "faster": "API เร็วขึ้นบนแพลตฟอร์ม GIS",
-      "caseStudies": "case study แบบ open source",
-      "mentored": "developer ที่เคยดูแลและสอนงาน"
+    "scrollHint": "เลื่อนลงเพื่อซูมเข้าไปในเมือง",
+    "place": "กรุงเทพฯ · 13.7563° N, 100.5018° E",
+    "facts": {
+      "years": "ประสบการณ์กว่า 7 ปี ทั้งทีม product และบริษัทที่ปรึกษา",
+      "faster": "ลดเวลา API ของแพลตฟอร์ม GIS ลง 85% (8,000 ms → 1,200 ms)",
+      "mentored": "วางแผนงาน frontend และดูแลสอนงาน developer 2 คน"
     }
   },
   "about": {
@@ -37,7 +33,6 @@
     "paragraph4": "ตอนนี้ผมโฟกัสที่ AI tooling เช่น agent skills, MCP server และการวัดผล (evals) ที่ช่วยให้ทีมพัฒนาทำงานร่วมกับ AI ได้เร็วขึ้น ควบคู่กับการทดลอง RAG และ LLM fine-tuning ใน case study ของผม",
     "nowTitle": "ตอนนี้",
     "nowText": "Software Engineer ในทีม product ที่สร้าง infrastructure สำหรับ AI tooling",
-    "nowDetail": "ทำ agent skills, MCP server และ eval pipeline สำหรับงานพัฒนาซอฟต์แวร์ประจำวัน",
     "facts": {
       "location": {
         "label": "อยู่ที่",
@@ -67,12 +62,11 @@
     "cloudDevOps": "DevOps & CI/CD",
     "integration": "Integration & Services",
     "specialized": "ทักษะเฉพาะทางและเครื่องมือ",
-    "subtitle": "ชี้การ์ดเพื่อเอียงดู กดปุ่มทักษะเพื่อลองกดแป้นพิมพ์",
     "agentic": "Agentic AI และ LLM"
   },
   "caseStudies": {
     "title": "ตัวอย่างงาน",
-    "subtitle": "ผลงานจาก GitHub — สถาปัตยกรรมและโซลูชันที่ออกแบบและพัฒนาขึ้น",
+    "subtitle": "ผลงาน open source บน GitHub แตะแต่ละแถวเพื่อเปิดดู",
     "viewOnGitHub": "ดูบน GitHub",
     "featured": "Featured",
     "viewMoreTech": "ดู tech stack เพิ่ม",
@@ -177,17 +171,23 @@
   },
   "contact": {
     "title": "ติดต่อ",
-    "name": "ชื่อ",
     "email": "อีเมล",
-    "message": "ข้อความ",
-    "namePlaceholder": "ชื่อของคุณ",
-    "emailPlaceholder": "your@email.com",
-    "messagePlaceholder": "ข้อความของคุณ...",
-    "sendMessage": "ส่งข้อความ",
-    "thankYou": "ขอบคุณครับ!",
-    "headline": "มาคุยกันได้เลยครับ",
+    "headline": "ทักทายกันได้",
     "subline": "ยินดีคุยเรื่อง AI tooling งาน platform หรือตำแหน่งงานที่เหมาะกัน",
-    "copied": "คัดลอกแล้ว!",
-    "footer": "สร้างด้วย Next.js, three.js และกาแฟอีกหลายแก้ว"
+    "copied": "คัดลอกแล้ว",
+    "footer": "สร้างด้วย Next.js และ three.js",
+    "phone": "โทร",
+    "copy": "คัดลอก"
+  },
+  "map": {
+    "legend": "สารบัญแผนที่",
+    "city": "กรุงเทพฯ ภาพรวม",
+    "home": "บ้าน",
+    "workshop": "โรงช่าง",
+    "lab": "แล็บ",
+    "office": "ย่านออฟฟิศ",
+    "station": "สถานีกลาง",
+    "campus": "มหาวิทยาลัย",
+    "post": "ไปรษณีย์"
   }
 }

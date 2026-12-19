@@ -8,17 +8,19 @@ import { FeaturedProjects } from "@/components/FeaturedProjects";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 import { Credentials } from "@/components/Credentials";
 import { Contact } from "@/components/Contact";
-import { ParallaxBackdrop } from "@/components/fx/ParallaxBackdrop";
-import { ScrollBuddy } from "@/components/fx/ScrollBuddy";
+import { MapBackground } from "@/components/map/MapBackground";
+import { MapHUD } from "@/components/map/MapHUD";
+import { MapProgressDriver } from "@/components/map/MapProgressDriver";
 
 export default function Home() {
   return (
     <div className="relative min-h-screen overflow-x-clip">
-      <ParallaxBackdrop />
-      <ScrollBuddy />
+      <MapBackground />
+      <MapProgressDriver />
+      <MapHUD />
       <FloatingSidebar />
       <MobileNav />
-      <main className="lg:pl-36 lg:pr-16 2xl:pl-0 2xl:pr-0">
+      <main className="relative">
         <Hero />
         <About />
         <TechnicalArsenal />

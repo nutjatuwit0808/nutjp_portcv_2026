@@ -1,42 +1,32 @@
 @import "tailwindcss";
 
 /*
- * Theme: soft "clay" pastel. Light cream background, indigo ink for text,
- * pastel accents for the cute 3D bits. Text colours stay high-contrast so
- * the information reads clearly on top of the playful decoration.
+ * Theme: a printed city map. Warm paper, brown-black ink, one terracotta
+ * accent (the colour of a main road), with water and park tints used only
+ * where they mean water and parks. Neutrals are tinted, never pure black/white.
  */
 :root {
-  --background: #fbf7f2;
-  --foreground: #1f1b3d;
-  --muted: #5d5a78;
-  --surface: #ffffff;
-  --line: #e9e3f3;
-  --accent: #6d5efc;
-  --accent-soft: #ece9ff;
-  --peach: #ffb995;
-  --mint: #8fe3c4;
-  --pink: #ffb3d1;
-  --butter: #ffe08a;
-  --sky: #a8d4ff;
+  --paper: #efe8d8;
+  --paper-2: #f6f1e5;
+  --ink: #2b2620;
+  --ink-2: #5a5146;
+  --rule: #cdbfa3;
+  --accent: #c8532f;
+  --water: #5f9db5;
+  --park: #6f9a4f;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-ink: var(--foreground);
-  --color-muted: var(--muted);
-  --color-surface: var(--surface);
-  --color-line: var(--line);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-rule: var(--rule);
   --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-peach: var(--peach);
-  --color-mint: var(--mint);
-  --color-pink: var(--pink);
-  --color-butter: var(--butter);
-  --color-sky: var(--sky);
-  --font-sans: var(--font-geist-sans), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
+  --color-water: var(--water);
+  --color-park: var(--park);
+  --font-sans: var(--font-body), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-latin), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 html {
@@ -44,61 +34,34 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--paper);
+  color: var(--ink);
+  font-feature-settings: "tnum" 0;
 }
 
 ::selection {
-  background: var(--accent-soft);
-  color: var(--foreground);
+  background: var(--accent);
+  color: var(--paper-2);
 }
 
-/* Soft clay card: white surface, hairline border, layered pastel shadow. */
-.clay {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 1.5rem;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 10px 30px -12px rgba(76, 62, 160, 0.18),
-    0 4px 10px -6px rgba(76, 62, 160, 0.12);
+/* A panel that reads like a map legend: printed paper, hairline ink frame. */
+.sheet {
+  background: var(--paper-2);
+  border: 1px solid var(--ink);
+  box-shadow: 4px 4px 0 0 rgba(43, 38, 32, 0.12);
 }
 
-/* Keycap pill used for skills: presses down on hover/tap. */
-.keycap {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  border-radius: 0.85rem;
-  border: 1px solid var(--line);
-  background: linear-gradient(180deg, #ffffff 0%, #f6f3fd 100%);
-  box-shadow: 0 3px 0 0 #dcd5f0, 0 6px 12px -8px rgba(76, 62, 160, 0.35);
-  padding: 0.35rem 0.75rem;
-  font-size: 0.85rem;
-  line-height: 1.25rem;
-  color: var(--foreground);
-  transition: transform 120ms ease, box-shadow 120ms ease;
-  user-select: none;
-}
-.keycap:hover,
-.keycap:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 0 #dcd5f0, 0 3px 8px -6px rgba(76, 62, 160, 0.35);
+/* Small caps-ish label used for map annotations. */
+.annot {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink-2);
 }
 
-/* Dotted paper texture behind everything. */
-.paper-dots {
-  background-image: radial-gradient(rgba(109, 94, 252, 0.1) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-@keyframes wiggle {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-8deg); }
-  75% { transform: rotate(8deg); }
-}
-.hover-wiggle:hover .wiggle-target {
-  animation: wiggle 0.5s ease-in-out;
+.tnum {
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -112,4 +75,15 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Faint printed grid for pages without the 3D map. */
+.paper-grid {
+  background-image:
+    linear-gradient(rgba(205, 191, 163, 0.45) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(205, 191, 163, 0.45) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+  background-color: var(--paper);
+  background-blend-mode: normal;
 }

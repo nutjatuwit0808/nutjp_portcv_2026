@@ -47,7 +47,7 @@ export function CredentialPreviewOverlay({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/90 p-4"
           onClick={onClose}
         >
           <motion.div
@@ -69,14 +69,14 @@ export function CredentialPreviewOverlay({
                 <>
                   {/* Header with title and controls */}
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <h3 className="truncate text-lg font-semibold text-white">
+                    <h3 className="truncate text-lg font-semibold text-paper-2">
                       {title}
                     </h3>
                     <div className="flex shrink-0 items-center gap-1">
                       <button
                         type="button"
                         onClick={() => zoomIn()}
-                        className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-slate-700/80 text-white transition hover:bg-slate-600"
+                        className="flex min-h-[44px] min-w-[44px] items-center justify-center border border-paper-2/40 bg-ink text-paper-2 transition hover:bg-accent"
                         aria-label="Zoom in"
                       >
                         <ZoomIn size={20} />
@@ -84,7 +84,7 @@ export function CredentialPreviewOverlay({
                       <button
                         type="button"
                         onClick={() => zoomOut()}
-                        className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-slate-700/80 text-white transition hover:bg-slate-600"
+                        className="flex min-h-[44px] min-w-[44px] items-center justify-center border border-paper-2/40 bg-ink text-paper-2 transition hover:bg-accent"
                         aria-label="Zoom out"
                       >
                         <ZoomOut size={20} />
@@ -92,7 +92,7 @@ export function CredentialPreviewOverlay({
                       <button
                         type="button"
                         onClick={onClose}
-                        className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-slate-700/80 text-white transition hover:bg-slate-600"
+                        className="flex min-h-[44px] min-w-[44px] items-center justify-center border border-paper-2/40 bg-ink text-paper-2 transition hover:bg-accent"
                         aria-label="Close"
                       >
                         <X size={20} />
@@ -101,7 +101,7 @@ export function CredentialPreviewOverlay({
                   </div>
 
                   {/* Image with zoom/pan */}
-                  <div className="relative flex-1 overflow-hidden rounded-lg bg-slate-900/50">
+                  <div className="relative flex-1 overflow-hidden bg-ink/40">
                     <TransformComponent
                       wrapperClass="!w-full !h-full"
                       contentClass="!w-full !h-full flex items-center justify-center"

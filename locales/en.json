@@ -10,23 +10,19 @@
     "contact": "Contact"
   },
   "hero": {
-    "greeting": "Hi, I'm",
     "name": "Jatuwit Pitukdansakul (Nut)",
-    "tagline": "Full Stack Engineer",
-    "subtitle": "7+ years shipping scalable platforms, geospatial systems and AI tooling. These days I build the infrastructure that lets AI agents do real software work.",
+    "tagline": "Full stack engineer building agentic platforms.",
+    "subtitle": "Seven years of shipping web platforms, maps and data-heavy products. These days I build the tooling that lets AI agents do real engineering work.",
     "cta": {
       "viewProjects": "View Projects",
       "downloadResume": "Download Resume"
     },
-    "badge": "Building AI tooling infrastructure",
-    "taglineAccent": "building agentic platforms",
-    "pokeHint": "Click the robot to say hi",
-    "scrollHint": "Scroll to explore",
-    "stats": {
-      "years": "years building software",
-      "faster": "faster API on a GIS platform",
-      "caseStudies": "open-source case studies",
-      "mentored": "developers mentored"
+    "scrollHint": "Scroll to zoom into the city",
+    "place": "Bangkok · 13.7563° N, 100.5018° E",
+    "facts": {
+      "years": "7+ years across product teams and consultancies",
+      "faster": "Cut a GIS platform's API time by 85% (8,000 ms → 1,200 ms)",
+      "mentored": "Led frontend planning and mentored 2 developers"
     }
   },
   "about": {
@@ -37,7 +33,6 @@
     "paragraph4": "Today I focus on AI tooling: agent skills, MCP servers and evaluations that help engineering teams ship faster with AI, alongside RAG and LLM fine-tuning experiments in my case studies.",
     "nowTitle": "Right now",
     "nowText": "Software Engineer on a product team building AI tooling infrastructure",
-    "nowDetail": "Agent skills, MCP servers and eval pipelines for day-to-day engineering work.",
     "facts": {
       "location": {
         "label": "Based in",
@@ -67,12 +62,11 @@
     "cloudDevOps": "DevOps & CI/CD",
     "integration": "Integration & Services",
     "specialized": "Specialized Skills & Tools",
-    "subtitle": "Hover a card to tilt it, press a key to feel the click.",
     "agentic": "Agentic AI & LLM"
   },
   "caseStudies": {
     "title": "Case Studies",
-    "subtitle": "Engineering showcase from GitHub — architectures and solutions I've designed and built",
+    "subtitle": "Open-source builds on GitHub. Tap a row to open it.",
     "viewOnGitHub": "View on GitHub",
     "featured": "Featured",
     "viewMoreTech": "View more tech",
@@ -177,17 +171,23 @@
   },
   "contact": {
     "title": "Contact",
-    "name": "Name",
     "email": "Email",
-    "message": "Message",
-    "namePlaceholder": "Your name",
-    "emailPlaceholder": "your@email.com",
-    "messagePlaceholder": "Your message...",
-    "sendMessage": "Send Message",
-    "thankYou": "Thank you!",
-    "headline": "Let's build something together",
-    "subline": "Happy to chat about AI tooling, platform work or a role that fits.",
-    "copied": "Copied!",
-    "footer": "Built with Next.js, three.js and a lot of coffee"
+    "headline": "Say hello",
+    "subline": "Happy to talk about AI tooling, platform work or a role that fits.",
+    "copied": "Copied",
+    "footer": "Built with Next.js and three.js",
+    "phone": "Phone",
+    "copy": "Copy"
+  },
+  "map": {
+    "legend": "Map legend",
+    "city": "Bangkok, overview",
+    "home": "Home",
+    "workshop": "Workshop",
+    "lab": "Lab",
+    "office": "Office district",
+    "station": "Central station",
+    "campus": "Campus",
+    "post": "Post office"
   }
 }

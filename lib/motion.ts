@@ -1,25 +1,15 @@
 /**
- * คอนฟิก animation สำหรับ framer-motion ที่ใช้ซ้ำทั่วทั้งโปรเจกต์
- * ใช้ร่วมกับ motion.div / motion.article เพื่อลดความซ้ำซ้อน
+ * Shared framer-motion presets. Smooth deceleration only, no bounce.
  */
+export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
-/** animation สำหรับ section หลัก (opacity + y: 20) */
 export const fadeInUp = {
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-100px" } as const,
-  transition: { duration: 0.5 },
+  viewport: { once: true, margin: "-80px" } as const,
+  transition: { duration: 0.6, ease: EASE_OUT },
 } as const;
 
-/** animation สำหรับ card/item ย่อย (opacity + y: 10) */
-export const fadeInUpSmall = {
-  initial: { opacity: 0, y: 10 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true } as const,
-  transition: { duration: 0.4 },
-} as const;
-
-/** สร้าง transition พร้อม delay สำหรับ staggered animation */
-export function withStaggerDelay(index: number, baseDuration = 0.4) {
-  return { duration: baseDuration, delay: index * 0.1 };
+export function stagger(index: number, base = 0.5) {
+  return { duration: base, delay: index * 0.06, ease: EASE_OUT };
 }

@@ -1,17 +1,12 @@
 "use client";
 
-import { useId } from "react";
-import { motion } from "framer-motion";
 import { useLocale } from "@/context/LocaleContext";
 
 export function LanguageSwitcher() {
   const { locale, setLocale } = useLocale();
-  // Each switcher (sidebar and mobile nav) needs its own pill id, or the hidden
-  // copy takes over the shared layout animation and the visible pill fades out.
-  const pillId = `lang-pill-${useId()}`;
 
   return (
-    <div className="relative isolate flex rounded-full border border-line bg-surface p-0.5 shadow-sm">
+    <span className="inline-flex border border-ink text-[11px] font-semibold normal-case tracking-normal">
       {(["th", "en"] as const).map((loc) => {
         const active = locale === loc;
         return (
@@ -19,23 +14,14 @@ export function LanguageSwitcher() {
             key={loc}
             type="button"
             onClick={() => setLocale(loc)}
-            className={`relative rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
-              active ? "text-white" : "text-muted hover:text-ink"
-            }`}
+            className={`px-2 py-0.5 transition-colors ${active ? "bg-ink text-paper-2" : "bg-paper-2 text-ink hover:bg-paper"}`}
             aria-label={`Switch to ${loc === "th" ? "Thai" : "English"}`}
             aria-pressed={active}
           >
-            {active && (
-              <motion.span
-                layoutId={pillId}
-                className="absolute inset-0 -z-10 rounded-full bg-accent"
-                transition={{ type: "spring", stiffness: 420, damping: 30 }}
-              />
-            )}
-            <span className="relative">{loc.toUpperCase()}</span>
+            {loc.toUpperCase()}
           </button>
         );
       })}
-    </div>
+    </span>
   );
 }
