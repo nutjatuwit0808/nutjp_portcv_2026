@@ -36,11 +36,14 @@ export function TechnicalArsenal() {
             className={`grid gap-1 border-t border-rule py-3 sm:grid-cols-[11rem_1fr] sm:gap-4 ${g.lead ? "border-t-2 border-t-ink" : ""}`}
           >
             <dt className={`font-display font-bold leading-snug ${g.lead ? "text-accent" : ""}`}>{t(g.titleKey)}</dt>
-            <dd className={g.lead ? "text-[1.02rem] font-medium" : "text-ink-2"}>
+            <dd className={`min-w-0 ${g.lead ? "text-[1.02rem] font-medium" : "text-ink-2"}`}>
               {g.skills.map((s, i) => (
                 <span key={s}>
-                  {i > 0 && <span className="mx-1.5 text-rule">·</span>}
-                  <span className="whitespace-nowrap">{s}</span>
+                  {i > 0 && " "}
+                  <span className="whitespace-nowrap">
+                    {i > 0 && <span className="mr-1.5 text-rule">·</span>}
+                    {s}
+                  </span>
                 </span>
               ))}
             </dd>

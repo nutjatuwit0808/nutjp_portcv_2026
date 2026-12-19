@@ -4,8 +4,11 @@ export function TechList({ items, className = "" }: { items: readonly string[]; 
     <p className={`text-[0.8rem] leading-relaxed text-ink-2 ${className}`}>
       {items.map((t, i) => (
         <span key={t}>
-          {i > 0 && <span className="mx-1.5 text-rule">/</span>}
-          <span className="whitespace-nowrap">{t}</span>
+          {i > 0 && " "}
+          <span className="whitespace-nowrap">
+            {i > 0 && <span className="mr-1.5 text-rule">/</span>}
+            {t}
+          </span>
         </span>
       ))}
     </p>

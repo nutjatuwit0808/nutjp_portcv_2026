@@ -13,7 +13,7 @@ export function Hero() {
   const { t } = useLocale();
 
   return (
-    <section id="hero" className="relative z-10 flex min-h-[100svh] flex-col justify-end px-4 pb-10 pt-24 sm:px-6 lg:justify-center lg:pl-[17rem]">
+    <section id="hero" className="relative z-10 flex min-h-[100svh] flex-col justify-end px-4 pb-10 pt-[42svh] sm:px-6 lg:justify-center lg:pl-[17rem] lg:pt-24">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}

@@ -153,8 +153,12 @@ function Buildings() {
           const z = z0 + lz * BLOCK;
           if (inRiver(x, z, 1.8) || nearLandmark(x, z) || inPark(x, z)) continue;
           if (rand() < 0.12) continue;
-          const centre = 1 - Math.min(1, Math.hypot(x, z) / 36);
-          const h = 0.8 + rand() * 1.6 + centre * rand() * 4.5;
+          // Low-rise around each district so the landmark stays in view;
+          // a small downtown away from the districts gets the tall ones.
+          const nearest = Math.min(...LANDMARKS.slice(1).map((l) => Math.hypot(l.at[0] - x, l.at[2] - z)));
+          const downtown = 1 - Math.min(1, Math.hypot(x - 8, z - 1) / 12);
+          const lowCap = nearest < 9 ? 1.5 : 99;
+          const h = Math.min(lowCap, 0.8 + rand() * 1.4 + downtown * (2 + rand() * 4));
           const w = 1.6 + rand() * 0.9;
           const d = 1.6 + rand() * 0.9;
           out.push({
@@ -409,7 +413,7 @@ function Robot({ route, speed, color, offset, calm }: { route: Route; speed: num
   };
 
   return (
-    <group ref={root} scale={0.62}>
+    <group ref={root} scale={0.85}>
       <group ref={body} onClick={onClick}>
         {/* legs */}
         <mesh ref={legL} position={[-0.13, 0.22, 0]}>
@@ -458,8 +462,28 @@ function Robot({ route, speed, color, offset, calm }: { route: Route; speed: num
   );
 }
 
+const BOT_COLORS = ["#d65f3a", "#d9a441", "#5f8f88", "#8e6f5a", "#c7684a", "#6f9a4f", "#5f9db5"];
+
+/** One stroller per district, walking the four streets around its block. */
+function districtRoutes() {
+  return LANDMARKS.slice(1).map((l, i) => {
+    const bx = Math.floor(l.at[0] / STEP);
+    const bz = Math.floor(l.at[2] / STEP);
+    const pts: [number, number][] = [
+      [S(bx), S(bz)],
+      [S(bx + 1, -0.35), S(bz)],
+      [S(bx + 1, -0.35), S(bz + 1, -0.35)],
+      [S(bx), S(bz + 1, -0.35)],
+    ];
+    return { pts, speed: 0.75 + (i % 3) * 0.12, color: BOT_COLORS[i % BOT_COLORS.length], offset: (i * 0.37) % 1 };
+  });
+}
+
 function Robots({ calm }: { calm: boolean }) {
-  const routes = useMemo(() => ROUTES.map((r) => ({ ...r, route: loopRoute(r.pts) })), []);
+  const routes = useMemo(
+    () => [...ROUTES, ...districtRoutes()].map((r) => ({ ...r, route: loopRoute(r.pts) })),
+    []
+  );
   return (
     <group position={[0, 0.02, 0]}>
       {routes.map((r, i) => (
@@ -497,7 +521,8 @@ function CameraRig({ calm, onActive }: { calm: boolean; onActive: (n: number) =>
       lastSize.current = key;
       const cam = state.camera as THREE.PerspectiveCamera;
       if (size.width >= 1024) cam.setViewOffset(size.width, size.height, -size.width * 0.18, 0, size.width, size.height);
-      else cam.clearViewOffset();
+      // Phones: lift the subject into the strip above the reading panel.
+      else cam.setViewOffset(size.width, size.height, 0, size.height * 0.3, size.width, size.height);
       cam.updateProjectionMatrix();
     }
     const p = Math.min(mapProgress.get(), stops.length - 1);
@@ -543,11 +568,11 @@ export default function CityScene() {
     <Canvas
       shadows
       dpr={[1, 1.6]}
-      camera={{ position: [0, 78, 18], fov: 30, near: 0.5, far: 400 }}
+      camera={{ position: [0, 135, 28], fov: 30, near: 0.5, far: 500 }}
       gl={{ antialias: true }}
       onCreated={({ scene }) => {
         scene.background = new THREE.Color(C.paper);
-        scene.fog = new THREE.Fog(C.paper, 70, 170);
+        scene.fog = new THREE.Fog(C.paper, 150, 320);
       }}
     >
       <ambientLight intensity={0.75} />

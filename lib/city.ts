@@ -19,14 +19,14 @@ export type Landmark = {
 
 /** City is roughly 64 x 64 units; 1 unit ≈ 10 m on the "map". */
 export const LANDMARKS: Landmark[] = [
-  { id: "hero", at: [0, 0, 0], cam: [0, 78, 18], labelKey: "map.city" },
-  { id: "about", at: [-15, 0, -9], cam: [9, 9, 12], labelKey: "map.home" },
-  { id: "skills", at: [-3, 0, 7], cam: [-10, 10, 11], labelKey: "map.workshop" },
-  { id: "case-studies", at: [9, 0, -11], cam: [10, 11, 12], labelKey: "map.lab" },
-  { id: "projects", at: [1, 0, -21], cam: [-11, 12, 10], labelKey: "map.office" },
-  { id: "experience", at: [-19, 0, 14], cam: [12, 13, 10], labelKey: "map.station" },
-  { id: "credentials", at: [13, 0, 15], cam: [-10, 9, 12], labelKey: "map.campus" },
-  { id: "contact", at: [-5, 0, 22], cam: [9, 8, 11], labelKey: "map.post" },
+  { id: "hero", at: [0, 0, 0], cam: [0, 135, 28], labelKey: "map.city" },
+  { id: "about", at: [-15, 0, -9], cam: [10, 15, 15], labelKey: "map.home" },
+  { id: "skills", at: [-3, 0, 7], cam: [-11, 15, 14], labelKey: "map.workshop" },
+  { id: "case-studies", at: [9, 0, -11], cam: [10, 16, 15], labelKey: "map.lab" },
+  { id: "projects", at: [1, 0, -21], cam: [-12, 17, 14], labelKey: "map.office" },
+  { id: "experience", at: [-19, 0, 14], cam: [12, 15, 14], labelKey: "map.station" },
+  { id: "credentials", at: [13, 0, 15], cam: [-11, 15, 14], labelKey: "map.campus" },
+  { id: "contact", at: [-5, 0, 22], cam: [10, 15, 14], labelKey: "map.post" },
 ];
 
 /**
